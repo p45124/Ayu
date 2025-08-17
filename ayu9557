@@ -1,0 +1,122 @@
+import streamlit as st
+import random
+
+# --- PAGE CONFIG ---
+st.set_page_config(page_title="Sorry ❤️", page_icon="💖", layout="centered")
+
+# --- CUSTOM CSS ---
+st.markdown(
+    """
+    <style>
+    body {
+        background-color: black;
+    }
+    h1 {
+        text-align: center;
+        color: #ff4d6d;
+        font-size: 3em;
+        text-shadow: 0 0 15px #ff99aa;
+    }
+    p {
+        text-align: center;
+        font-size: 1.3em;
+        color: #ffb6c1;
+    }
+    .center {
+        text-align: center;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+# --- MAIN TITLE ---
+st.markdown("<h1>Really sorry Ayu❤️</h1>", unsafe_allow_html=True)
+st.markdown("<p>Pleaseeeeeeeeeeeeeeeeeeeeee💕</p>", unsafe_allow_html=True)
+
+# --- SONG BUTTON ---
+import streamlit as st
+
+# Initialize session state
+if "show_video" not in st.session_state:
+    st.session_state.show_video = False
+
+# Button
+if st.button(" I know i have Bimaari of behaving like that but 🎶"):
+    st.session_state.show_video = True
+
+# Show video if button clicked
+if st.session_state.show_video:
+    drive_url = "https://drive.google.com/file/d/1mWIITP0ZAvjfiRalGOgDoQQ-W3hWYsC9/preview"
+    st.markdown(
+        f"""
+        <iframe src="{drive_url}" width="640" height="480" allow="autoplay"></iframe>
+        """,
+        unsafe_allow_html=True
+    )
+# --- RANDOM LOVE NOTES ---
+st.markdown("### 💌 A Little Note Just for You")
+notes = [
+    "You’re my sunshine ☀️",
+    "You make my heart do a happy dance every time you’re around. 💃✨",
+    "Home is not a place anymore… it’s wherever you are. 🏡💞",
+    "You’re the reason my favorite songs make sense. 🎶❤️",
+    "My day feels incomplete if I don’t talk to you. 🌸",
+    "Every time my phone lights up, I secretly hope it’s you. 📱💕",
+    "If I could, I’d put your smile in my pocket and keep it forever. 😊💌",
+    "You’re my favorite hello and my hardest goodbye. 🌹",
+    "Life feels sweeter when you’re in it. 🍯💫",
+    "You’re my calm in chaos and my sparkle in dull moments. ✨",
+    "The best part of my day is thinking about you. 🌻",
+    "If hearts had playlists, mine would be full of you. 🎧💓",
+    "You make ordinary moments feel magical. 🌙💖",
+    "I never believed in perfect… until I met you. 💞",
+    "You’re the kind of person I’d choose again and again. 🌸",
+    "My favorite place in the world? Next to you. 🫂",
+    "Even the simplest things become special when I’m with you. 🍂❤️",
+    "You’re my lucky charm in human form. 🍀✨",
+    "Every little thing reminds me of you (and I love that). 🌷",
+    "Being with you feels like sunshine after rain. ☀️🌧️",
+    "You’re not just part of my story… you are my story. 📖💌",
+    "I’d rather fight with you than love someone else 💖",
+    "You make my world brighter 🌟",
+    "My heart beats only for you ❤️",
+    "Life feels empty without you 🌹",
+    "Forever yours, no matter what 💕"
+]
+
+if st.button("Click for a Love Note 💌"):
+    st.success(random.choice(notes))
+
+# --- PHOTO SLIDESHOW ---
+import streamlit as st
+
+st.markdown("### 🎬 Our Special Memories")
+
+# Your videos
+videos = {
+    "Chootu si to hai!": "https://drive.google.com/file/d/1M0aN1ZCrahBFyfKImYddCM7RVNRO1UmW/preview",
+    "Guyzz pizza ko choose krliya hai !!": "https://drive.google.com/file/d/1v8_wYTEQKhznPoUQ0SYu89ZZNzXXL4t8/preview",
+    "Bhare courtyard me aaj.": "https://drive.google.com/file/d/1bhW8AiYWuRgh0KbxxnYrUhucCN-PoVgn/preview"
+}
+
+# Selection
+selected = st.radio("Choose a video 💞", list(videos.keys()))
+
+# Display chosen video
+st.markdown(
+    f"""
+    <div style="display: flex; justify-content: center;">
+        <iframe src="{videos[selected]}" width="640" height="360" allow="autoplay"></iframe>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+# --- STREAMLIT BALLOONS / SNOW ---
+st.markdown("###  Choose one ")
+col1, col2 = st.columns(2)
+with col1:
+    if st.button("I'll act cold for the rest of the day 😢"):
+        st.snow()
+with col2:
+     if st.button(" I love u too 💕"):
+        st.balloons()
